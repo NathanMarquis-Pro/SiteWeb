@@ -41,7 +41,7 @@ export const APPAREILS: { id: AppareilId; vieUtilisee: number; coutCents: number
  * Captures publiées, par ordre d'ajout. Les fichiers vont dans `public/assets/keepsous/` ;
  * tant qu'un identifiant n'est pas listé ici, sa figure n'est pas rendue (aucun lien cassé).
  */
-export const VISUELS: VisuelKeepsousId[] = [];
+export const VISUELS: VisuelKeepsousId[] = ['accueil', 'imprevus', 'imprevusSombre', 'imprevusMobile', 'previsions'];
 export const FICHIERS_VISUELS: Record<VisuelKeepsousId, { fichier: string; largeur: number; hauteur: number }> = {
   accueil: { fichier: 'assets/keepsous/keepsous-accueil.webp', largeur: 1600, hauteur: 1000 },
   imprevus: { fichier: 'assets/keepsous/keepsous-imprevus.webp', largeur: 1600, hauteur: 1000 },

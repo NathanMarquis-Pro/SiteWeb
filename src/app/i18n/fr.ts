@@ -87,6 +87,7 @@ export const fr: Translations = {
       },
       {
         nom: "Finitions",
+        date: "nov. 2026",
       },
     ],
     h3: "Une cagnotte par appareil, pas une réserve globale",
@@ -593,24 +594,20 @@ export const fr: Translations = {
       "Les garde-fous sont les tests, le typage et la CI : un changement ne passe que si tout est vert. Ce que je ne délègue pas : le choix des règles de calcul et la décision de remplacer la réserve globale par une cagnotte par appareil.",
     ],
     difficultes: {
-      intro: "À RÉDIGER PAR NATHAN : 2 ou 3 difficultés, chacune avec ce que j'en ai appris.",
+      intro: "Lors de la conception et du développement de mon application, j'ai rencontré plusieurs difficultés. Voici ce que j'en ai appris.",
       points: [
         {
-          titre: "À RÉDIGER PAR NATHAN",
-          texte: "À RÉDIGER PAR NATHAN",
+          titre: "Connaissances en économie et finance",
+          texte: "J'ai très peu de connaissances en économie et finance. Cette application a donc été créée à partir de ce que je savais, puis j'ai fait des recherches sur les différents types de budgets qu'on pouvait avoir à fixer, les enveloppes, les imprévus, et les statistiques. Le fait de me renseigner sur ces sujets m'a permis de mieux comprendre la façon de gérer des budgets et donc de mieux comprendre les besoins des utilisateurs pour mon application.",
         },
         {
-          titre: "À RÉDIGER PAR NATHAN",
-          texte: "À RÉDIGER PAR NATHAN",
-        },
-        {
-          titre: "À RÉDIGER PAR NATHAN",
-          texte: "À RÉDIGER PAR NATHAN",
+          titre: "Optimisation des prompts pour Claude Code",
+          texte: "C'est le premier projet que j'ai construit avec Claude Code. J'ai donc dû apprendre à optimiser mes prompts pour que l'IA comprenne ce que je voulais et me fournisse un code et des rendus de qualité. J'ai appris à être plus précis dans mes demandes, à fournir des exemples concrets, à le faire raisonner avec moi et à structurer mes prompts de manière claire. Cela m'a permis d'obtenir un code plus pertinent, plus lisible et maintenable et de gagner du temps dans le développement.",
         },
       ],
     },
     suite: {
-      paragraphe: "La version 1 est terminée et utilisée. Il reste des finitions : tester l'installation sur téléphone et le rendu à 375 px. Les pistes suivantes sont notées, pas démarrées : objectifs d'épargne, import de relevés bancaires en CSV.",
+      paragraphe: "La version 1 est terminée et utilisée. Les pistes suivantes sont notées, pas démarrées : objectifs d'épargne, import de relevés bancaires en CSV.",
       boutonCode: "Code privé, démo sur demande",
       credit: "Maquettes et captures : données fictives.",
     },

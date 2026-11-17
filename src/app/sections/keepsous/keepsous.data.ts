@@ -4,7 +4,7 @@ import { LigneCode } from '../nutriscope/nutriscope.data';
 
 export const KEEPSOUS = {
   /** Nombre d'étapes livrées (les premières de la liste). */
-  jalonsFaits: 5,
+  jalonsFaits: 6,
   /** Statistiques, dans l'ordre d'affichage (textes dans les dictionnaires, par identifiant). */
   stats: [
     { id: 'tests', valeur: TOTAL_TESTS },
