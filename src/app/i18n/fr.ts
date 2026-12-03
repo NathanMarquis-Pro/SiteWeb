@@ -228,7 +228,7 @@ export const fr: Translations = {
     texte:
       "Je fais beaucoup de sport. Le dernier défi en date : un trail de 16 km et 300 m de dénivelé sur les terrils de Raismes, après un triathlon en début d'année. Avant ça, il y a eu 7 ans de tennis, de l'escalade, du basket, du foot, et toujours un peu de piscine.",
   },
-  etude: {
+  etudeNutriscope: {
     meta: {
       titre: 'NutriScope, étude de cas · Nathan Marquis',
       description:

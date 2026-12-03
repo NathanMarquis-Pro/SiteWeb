@@ -113,7 +113,7 @@ export interface Translations {
   };
   horsCode: { titre: string; texte: string };
   keepsous: KeepsousAccueil;
-  etude: EtudeNutriscope;
+  etudeNutriscope: EtudeNutriscope;
   etudeKeepsous: EtudeKeepsous;
   footer: { titre: string; texte: string; basDePage: string };
 }

@@ -228,7 +228,7 @@ export const en: Translations = {
     texte:
       'I do a lot of sport. My latest challenge: a 16 km trail run with 300 m of elevation over the slag heaps of Raismes, after a triathlon earlier this year. Before that came 7 years of tennis, climbing, basketball, football, and always a bit of swimming.',
   },
-  etude: {
+  etudeNutriscope: {
     meta: {
       titre: 'NutriScope case study · Nathan Marquis',
       description:

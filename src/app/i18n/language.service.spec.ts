@@ -152,8 +152,8 @@ describe('LanguageService', () => {
 
     it('titre, description, canonical et og:* de la page, dans chaque langue', () => {
       const fr = creer('fr', 'nutriscope');
-      expect(document.title).toBe(fr.t().etude.meta.titre);
-      expect(attr('meta[name="description"]', 'content')).toBe(fr.t().etude.meta.description);
+      expect(document.title).toBe(fr.t().etudeNutriscope.meta.titre);
+      expect(attr('meta[name="description"]', 'content')).toBe(fr.t().etudeNutriscope.meta.description);
       expect(attr('link[rel="canonical"]', 'href')).toBe(ETUDE.fr);
       expect(attr('meta[property="og:url"]', 'content')).toBe(ETUDE.fr);
       expect(attr('meta[property="og:type"]', 'content')).toBe('article');

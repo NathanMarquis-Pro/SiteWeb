@@ -34,7 +34,7 @@ export function jsonLdPersonne(lang: Langue, t: Translations): Record<string, un
 
 /** Données structurées `Article` d'une étude de cas : titre, description et auteur de la page. */
 export function jsonLdEtude(lang: Langue, t: Translations, page: Exclude<PageId, 'accueil'> = 'nutriscope'): Record<string, unknown> {
-  const etude = page === 'keepsous' ? t.etudeKeepsous : t.etude;
+  const etude = page === 'keepsous' ? t.etudeKeepsous : t.etudeNutriscope;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -64,7 +64,7 @@ function poser(doc: Document, tag: 'link' | 'script', selecteur: string, attrs: 
  * Exécuté aussi pendant le pré-rendu : ces balises se retrouvent dans le HTML statique.
  */
 export function appliquerSeo(doc: Document, title: Title, meta: Meta, lang: Langue, t: Translations, page: PageId = 'accueil'): void {
-  const { titre, description } = page === 'accueil' ? t.meta : page === 'keepsous' ? t.etudeKeepsous.meta : t.etude.meta;
+  const { titre, description } = page === 'accueil' ? t.meta : page === 'keepsous' ? t.etudeKeepsous.meta : t.etudeNutriscope.meta;
   const url = URLS[page][lang];
   const autre = LANGUES.find((l) => l !== lang)!;
 
