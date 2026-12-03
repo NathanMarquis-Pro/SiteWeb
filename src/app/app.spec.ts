@@ -169,16 +169,18 @@ describe('App', () => {
     it('les nombres suivent la langue', async () => {
       expect(espaces(page.querySelector('#donnees')?.textContent)).toContain('1 294 426');
       expect(espaces(page.querySelector('#donnees')?.textContent)).toContain('4 636 471');
+      expect(espaces(page.querySelector('#images')?.textContent)).toContain('82,50 %');
       expect(espaces(page.querySelector('#resultats')?.textContent)).toContain('29,3 %');
       await afficher('en', 'nutriscope');
       expect(page.querySelector('#donnees')?.textContent).toContain('1,294,426');
+      expect(page.querySelector('#images')?.textContent).toContain('82.50%');
       expect(page.querySelector('#resultats')?.textContent).toContain('29.3%');
       expect(document.documentElement.lang).toBe('en');
     });
 
     it('chaque tableau a des en-têtes de colonne et des en-têtes de ligne', () => {
       const tableaux = Array.from(page.querySelectorAll('table'));
-      expect(tableaux.length).toBe(6);
+      expect(tableaux.length).toBe(7);
       for (const tableau of tableaux) {
         expect(tableau.querySelectorAll('thead th[scope="col"]').length).toBeGreaterThan(0);
         expect(tableau.querySelectorAll('tbody th[scope="row"]').length).toBe(tableau.querySelectorAll('tbody tr').length);
@@ -200,6 +202,31 @@ describe('App', () => {
       const depot = page.querySelector<HTMLAnchorElement>('#suite a[target="_blank"]')!;
       expect(depot.getAttribute('href')).toContain('github.com');
       expect(depot.getAttribute('rel')).toContain('noopener');
+    });
+
+    it('agrandit les graphiques au clic dans un dialog natif et se ferme par bouton ou clic extérieur', async () => {
+      const boutons = Array.from(page.querySelectorAll<HTMLButtonElement>('#images figure button'));
+      expect(boutons.length).toBe(2);
+      const dialog = page.querySelector<HTMLDialogElement>('dialog')!;
+      expect(dialog.open).toBeFalse();
+
+      boutons[0].click();
+      await fixture.whenStable();
+      expect(dialog.open).toBeTrue();
+      expect(dialog.querySelector('img')?.getAttribute('src')).toBe('nutriscope-courbes.png');
+
+      dialog.querySelector<HTMLButtonElement>('button')!.click();
+      await fixture.whenStable();
+      expect(dialog.open).toBeFalse();
+
+      boutons[1].click();
+      await fixture.whenStable();
+      expect(dialog.open).toBeTrue();
+      expect(dialog.querySelector('img')?.getAttribute('src')).toBe('nutriscope-matrice-confusion.png');
+
+      dialog.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      await fixture.whenStable();
+      expect(dialog.open).toBeFalse();
     });
   });
 

@@ -178,7 +178,7 @@ describe('LanguageService', () => {
       expect(blocs.length).toBe(1);
       const a = JSON.parse(blocs[0].textContent!);
       expect(a['@type']).toBe('Article');
-      expect(a.headline).toBe('Cleaning 1.3 million food products, and being able to justify it');
+      expect(a.headline).toBe('From raw data to AI: better food choices');
       expect(a.inLanguage).toBe('en');
       expect(a.url).toBe(ETUDE.en);
       expect(a.author.name).toBe('Nathan Marquis');

@@ -232,24 +232,27 @@ export const fr: Translations = {
     meta: {
       titre: 'NutriScope, étude de cas · Nathan Marquis',
       description:
-        'NutriScope : nettoyage de 1,3 million de produits Open Food Facts en 8 règles testées, valeurs manquantes signalées, stockage Parquet et PostgreSQL.',
+        'NutriScope : classifieur d’images MobileNetV2, assistant LLM outillé et pipeline de données sur 1,3 million de produits Open Food Facts.',
     },
     retour: 'Retour au portfolio',
     surtitre: 'Étude de cas · NutriScope',
-    titre: 'Nettoyer 1,3 million de produits alimentaires, et pouvoir le justifier',
+    titre: 'De la donnée brute à l’IA : mieux choisir ses aliments',
     intro:
-      "Pour NutriScope, l'application qui dit si un produit alimentaire est bon, j'ai transformé l'export brut d'Open Food Facts en un catalogue que l'application et les modèles peuvent lire sans se tromper. Voici ce que j'ai décidé, pourquoi, et ce que cela a changé.",
+      "NutriScope est une application qui aide à juger un produit alimentaire. Cette étude présente son classifieur d'images, que j'ai entraîné, son assistant conversationnel et les données d'Open Food Facts qui les alimentent.",
     fiche: [
-      { label: 'Ma partie', valeur: 'Données : nettoyage, stockage, exports' },
+      { label: 'Ma partie', valeur: 'Classifieur d’images, assistant conversationnel, une partie du nettoyage, revues et corrections de la pipeline' },
       { label: 'Équipe', valeur: '3 personnes, formation M2i' },
-      { label: 'Durée', valeur: '216 heures sur 8 mois, depuis septembre 2026' },
-      { label: 'Outils', valeur: 'Python, pandas, DuckDB, PostgreSQL, Parquet, pytest' },
+      { label: 'Durée', valeur: '216 heures sur 8 mois, depuis juillet 2026' },
+      { label: 'Outils', valeur: 'Python, TensorFlow / Keras, LangChain, Arize Phoenix, DuckDB, PostgreSQL, pytest' },
     ],
     sommaire: "Sommaire de l'étude de cas",
     sections: {
       contexte: 'Le projet et ma place dedans',
+      images: 'Reconnaître un produit sur sa photo',
+      assistant: 'Un assistant qui utilise des outils',
+      ml: 'Prédire le Nutri-Score',
       donnees: 'Le point de départ : un export de 7,5 Go',
-      pipeline: 'Huit règles, toujours dans le même ordre',
+      pipeline: 'Huit règles de nettoyage',
       manquants: "Valeurs manquantes : signaler plutôt qu'inventer",
       resultats: 'Ce que le nettoyage a changé',
       stockage: 'Où ranger les données',
@@ -259,13 +262,69 @@ export const fr: Translations = {
     contexte: [
       'NutriScope est le projet fil rouge de ma formation chez M2i : une application qui dit si un produit alimentaire est bon pour la santé et, sinon, ce qui est mieux. Nous sommes trois, pour 216 heures réparties sur 8 mois.',
       'Le cadrage demande une recherche de produit, le scan du code-barres, une fiche synthétique, la comparaison de plusieurs produits, un assistant conversationnel et une interface mobile fluide.',
-      "Tout cela repose sur une même matière : les données d'Open Food Facts. Ma partie, c'est ce qui sépare leur export brut de ce que l'application et les modèles peuvent lire sans se tromper : le nettoyage, la stratégie face aux valeurs manquantes, le stockage et les exports. La base PostgreSQL et la pipeline de bout en bout sont un travail d'équipe.",
+      "Ma contribution principale côté IA est le classifieur d'images. J'ai aussi écrit une partie du nettoyage des données, puis relu les versions de la pipeline et corrigé quelques bugs.",
     ],
+    images: {
+      paragraphes: [
+        "Objectif : reconnaître la catégorie d'un produit à partir de sa photo, parmi six : biscuits, charcuteries, fromages, jus, pizzas et yaourts.",
+        '3 000 images réparties en 2 160 pour l’entraînement, 240 pour la validation et 600 pour le test (100 par catégorie).',
+        'Pour limiter le surapprentissage, les images sont légèrement transformées à l’entraînement : rotation, zoom et translation aléatoires (facteur 0,1).',
+      ],
+      demarche: [
+        'Référence : un CNN entraîné de zéro, 60,00 % en test.',
+        'Phase 1, extraction de caractéristiques : MobileNetV2 pré-entraîné sert de base, pendant 20 époques.',
+        'Phase 2, fine-tuning : l’entraînement se poursuit pendant 12 époques en ajustant le réseau pré-entraîné.',
+      ],
+      colonnes: { methode: 'Méthode', validation: 'Accuracy validation', test: 'Accuracy test' },
+      resultats: {
+        cnn: { methode: 'CNN de zéro', validation: '—', test: '60,00 %' },
+        extraction: { methode: 'MobileNetV2, extraction de caractéristiques', validation: '78,75 %', test: '75,67 %' },
+        finetuning: { methode: 'MobileNetV2, fine-tuning', validation: '82,50 %', test: '78,17 %' },
+      },
+      lecture:
+        'Le transfer learning apporte l’essentiel : 18 points de plus que le CNN de zéro. Le fine-tuning ajoute 2,5 points en test, un gain à confirmer car sur 600 images la marge d’incertitude est d’environ 3 points.',
+      figures: {
+        courbes: {
+          src: 'assets/nutriscope/nutriscope-courbes.png',
+          alt: 'Courbes de perte et d’accuracy en validation sur 32 époques',
+          legende: 'En validation, la perte baisse et l’accuracy monte après le début du fine-tuning (époque 21).',
+        },
+        matrice: {
+          src: 'assets/nutriscope/nutriscope-matrice-confusion.png',
+          alt: 'Matrice de confusion du modèle sur les six catégories',
+          legende: 'Sur le test : 95 pizzas sur 100 reconnues, mais seulement 51 yaourts sur 100, dont 22 pris pour des fromages.',
+        },
+      },
+      erreurs: [
+        'Certains fromages blancs ressemblent beaucoup aux yaourts.',
+        'Les emballages de charcuterie sont parfois très différents les uns des autres.',
+      ],
+    },
+    assistant: {
+      paragraphes: [
+        "L'assistant conversationnel est construit avec LangChain. Le modèle choisit un outil selon la question, et la mémoire est gérée par résumé pour garder le contexte sans renvoyer tout l'historique.",
+        "Il tourne pour l'instant avec Qwen3 8B. L'architecture permet de passer à un modèle plus puissant, GPT par exemple.",
+      ],
+      colonnes: { outil: 'Outil', role: 'Rôle', etat: 'État' },
+      outils: {
+        recherche: { outil: 'find_product', role: 'Cherche un produit par nom ou code ; renvoie plusieurs résultats si la demande est ambiguë.', etat: 'Fonctionnel' },
+        substitution: { outil: 'substitute', role: 'Propose des produits mieux notés, à l’aide du machine learning.', etat: 'Fonctionnel' },
+        sources: { outil: 'answer_source', role: 'Cherchera dans des fiches de connaissances (RAG) et citera leurs sources, pour éviter les réponses inventées.', etat: 'À venir' },
+      },
+      suiviTitre: 'Observer ce que fait l’assistant',
+      suivi:
+        'Les échanges sont tracés avec Arize Phoenix : coûts, tokens et temps de réponse. Son avantage ici face à LangSmith : un déploiement en local.',
+    },
+    ml: {
+      paragraphes: [
+        "L'équipe a travaillé la prédiction du Nutri-Score à partir des caractéristiques des produits, avec des modèles de référence puis des méthodes d'ensemble.",
+      ],
+    },
     donnees: {
       paragraphes: [
         "Open Food Facts publie sa base en Parquet. L'export du 29 juillet 2026 pèse 7,5 Go : 4 636 471 produits et 111 colonnes. Parquet range les données par colonne, ce qui permet de ne lire que celles dont on a besoin ; c'est pour cela que nous l'avons préféré au CSV.",
         "Il est restreint aux produits vendus en France et aux colonnes utiles : 1 294 426 produits au départ du nettoyage. Le téléchargement est vérifié par une empreinte SHA-256, et le fichier brut n'est jamais modifié.",
-        'Ce qui nous a paru le plus sale : des dictionnaires stockés dans des colonnes, des intitulés de colonnes peu explicites, beaucoup de cases vides et des produits en double.',
+        'Les principaux défauts : des dictionnaires stockés dans des colonnes, des intitulés de colonnes peu explicites, beaucoup de cases vides et des produits en double.',
       ],
       volumes: {
         monde: { titre: 'Export mondial', desc: 'produits, 111 colonnes' },
@@ -295,40 +354,10 @@ export const fr: Translations = {
     },
     manquants: {
       paragraphes: [
-        "Avant nettoyage, près d'un produit sur trois n'avait pas de valeur pour l'énergie, le sucre ou le sel. La tentation est de boucher les trous avec une médiane. Je ne le fais pas à cette étape.",
+        "Avant nettoyage, près d'un produit sur trois n'avait pas de valeur pour l'énergie, le sucre ou le sel. La tentation est de boucher les trous avec une médiane. Nous ne le faisons pas à cette étape.",
         "L'absence n'est pas due au hasard : les fibres, par exemple, sont rarement déclarées par les marques, quelle que soit la qualité du produit. Remplacer ces cases effacerait un signal, et fausserait toute analyse faite avant le découpage entraînement / test. Chaque nutriment clé reçoit donc une colonne booléenne « manquant », et la valeur d'origine reste vide.",
         'Les autres colonnes reçoivent aussi une décision explicite, choisie dans un vocabulaire fermé de six mots (keep, flag, constant, foodgroup_median, mode, drop_column). Une décision inconnue arrête la pipeline plutôt que de laisser passer une faute de frappe.',
       ],
-      colonnes: { colonne: 'Colonne', decision: 'Décision', pourquoi: 'Pourquoi' },
-      decisions: {
-        nutriments: {
-          colonne: 'Nutriments clés (énergie, lipides, sucres, fibres, protéines, sel…)',
-          pourquoi: "L'absence est informative, pas aléatoire. On signale, on n'impute pas : l'imputation se fera après le découpage entraînement / test.",
-        },
-        labels: { colonne: 'Labels', pourquoi: 'Aucun label listé veut dire aucun label déclaré.' },
-        origines: {
-          colonne: 'Origines',
-          pourquoi: "Une provenance absente est une vraie inconnue, pas une absence de provenance : d'où un libellé différent de celui des labels.",
-        },
-        additifs: {
-          colonne: 'Additifs',
-          pourquoi: "Hypothèse : aucun tag signifie aucun additif déclaré. Un produit peut avoir des additifs non déclarés : c'est un point de vigilance.",
-        },
-        quantite: {
-          colonne: 'Quantité',
-          pourquoi: 'Texte libre aux formats hétérogènes (« 500g », « 1L »…) et vide aux deux tiers : aucune valeur de remplacement ne serait fiable.',
-        },
-        nova: {
-          colonne: 'Groupe NOVA (degré de transformation)',
-          pourquoi: "Quatre valeurs ordonnées : la plus fréquente suffit pour l'affichage. Un drapeau serait aussi légitime, à trancher en équipe.",
-        },
-        scores: {
-          colonne: 'Nutri-Score (note et lettre)',
-          pourquoi: "C'est la cible du futur modèle : y toucher avant le découpage ferait fuiter de l'information.",
-        },
-      },
-      alerte:
-        "foodgroup_median, la médiane du rayon, existe dans le vocabulaire, mais aucune colonne ne l'utilise pour l'instant : les nutriments sont signalés, pas imputés.",
     },
     resultats: {
       anomaliesTitre: 'Contrôles métier',
@@ -386,7 +415,7 @@ export const fr: Translations = {
           pourquoi: "Le même fichier donne les mêmes résultats d'une exécution à l'autre. Le Parquet nettoyé, lui, est reconstruit à chaque nettoyage.",
         },
       },
-      benchmarkTitre: "J'ai mesuré avant de choisir",
+      benchmarkTitre: "Mesurer avant de choisir",
       benchmarkIntro:
         'Trois requêtes types, trois moteurs, sur le catalogue nettoyé. Temps médians sur trois exécutions, lecture des données comprise. DuckDB sur Parquet est le plus rapide des trois sur chacune.',
       benchmarkColonnes: { requete: 'Requête' },
@@ -408,14 +437,14 @@ export const fr: Translations = {
       ],
     },
     limites: [
-      'Deux contrôles ne tombent pas à zéro après nettoyage : 1 275 produits ont encore une somme de macronutriments supérieure à 100 g pour 100 g, et 7 énergies sont négatives. Ils figurent dans le rapport.',
-      'Le choix du mode pour le groupe NOVA est à confirmer : un drapeau serait tout aussi défendable, car une absence de classification peut elle-même informer.',
-      "Pour les additifs, « aucun tag » est traité comme « aucun additif déclaré ». Il reste à vérifier, lors de l'analyse exploratoire, que cela ne crée pas d'écart entre rayons.",
-      "Un produit sur dix reste dans le rayon « inconnu ». Je l'ai gardé plutôt que de le deviner, mais il fausse les comparaisons entre rayons s'il n'est pas traité à part.",
+      'Classifieur : les yaourts restent la catégorie la plus difficile (51 % reconnus). L’écart entre validation (82,50 %) et test (78,17 %) invite à la prudence, la validation ne comptant que 240 images.',
+      "Assistant : l'outil de recherche de sources (RAG) n'est pas encore implémenté.",
+      'Données : 1 275 produits ont encore une somme de macronutriments supérieure à 100 g pour 100 g, et 7 énergies sont négatives.',
+      'Un produit sur dix reste dans le rayon « inconnu », ce qui fausse les comparaisons entre rayons s’il n’est pas traité à part.',
     ],
     suite: {
       paragraphe:
-        "Le catalogue est prêt. Prochaine étape côté données : découper en entraînement et test, puis imputer les nutriments manquants dans le pipeline du modèle, et non plus en amont. Viennent ensuite le machine learning, le deep learning, l'assistant RAG et la mise en production.",
+        "L'API FastAPI est en cours de développement. Viennent ensuite le RAG de l'assistant et la mise en production.",
       boutonCode: 'Voir le code sur GitHub',
       credit: 'Données : © Open Food Facts contributors, licence ODbL pour la base et CC-BY-SA pour les images.',
     },

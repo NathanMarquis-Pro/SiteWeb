@@ -9,10 +9,23 @@ export type HabitudeId = 'verifier' | 'relancer' | 'transmettre';
 export type ProjetId = 'wine' | 'parcoursup' | 'kfinds' | 'universelille';
 export type EtapeId = 'bac' | 'dut' | 'imsa' | 'm2i';
 export type GroupeCompetencesId = 'ia' | 'qualite' | 'web';
-export type SectionEtudeId = 'contexte' | 'donnees' | 'pipeline' | 'manquants' | 'resultats' | 'stockage' | 'limites' | 'suite';
+export type SectionEtudeId =
+  | 'contexte'
+  | 'images'
+  | 'assistant'
+  | 'ml'
+  | 'donnees'
+  | 'pipeline'
+  | 'manquants'
+  | 'resultats'
+  | 'stockage'
+  | 'limites'
+  | 'suite';
 export type VolumeId = 'monde' | 'france' | 'final';
+export type MethodeImageId = 'cnn' | 'extraction' | 'finetuning';
+export type FigureImageId = 'courbes' | 'matrice';
+export type OutilAssistantId = 'recherche' | 'substitution' | 'sources';
 export type RegleId = 'types' | 'textes' | 'doublons' | 'unites' | 'bornes' | 'energie' | 'categories' | 'manquants';
-export type DecisionId = 'nutriments' | 'labels' | 'origines' | 'additifs' | 'quantite' | 'nova' | 'scores';
 export type AnomalieId = 'sucres' | 'lipides' | 'sel' | 'proteines' | 'energie' | 'macros' | 'negatives';
 export type NutrimentId = 'energie' | 'sucres' | 'sel' | 'fibres';
 export type RayonId =
@@ -130,6 +143,25 @@ export interface EtudeNutriscope {
   sommaire: string;
   sections: Record<SectionEtudeId, string>;
   contexte: string[];
+  images: {
+    paragraphes: string[];
+    demarche: string[];
+    colonnes: { methode: string; validation: string; test: string };
+    resultats: Record<MethodeImageId, { methode: string; validation: string; test: string }>;
+    lecture: string;
+    figures: Record<FigureImageId, { src: string; alt: string; legende: string }>;
+    erreurs: string[];
+  };
+  assistant: {
+    paragraphes: string[];
+    colonnes: { outil: string; role: string; etat: string };
+    outils: Record<OutilAssistantId, { outil: string; role: string; etat: string }>;
+    suiviTitre: string;
+    suivi: string;
+  };
+  ml: {
+    paragraphes: string[];
+  };
   donnees: {
     paragraphes: string[];
     volumes: Record<VolumeId, { titre: string; desc: string }>;
@@ -143,9 +175,6 @@ export interface EtudeNutriscope {
   };
   manquants: {
     paragraphes: string[];
-    colonnes: { colonne: string; decision: string; pourquoi: string };
-    decisions: Record<DecisionId, { colonne: string; pourquoi: string }>;
-    alerte: string;
   };
   resultats: {
     anomaliesTitre: string;

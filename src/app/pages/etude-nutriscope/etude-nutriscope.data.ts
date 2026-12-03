@@ -1,4 +1,15 @@
-import { AnomalieId, DecisionId, NutrimentId, RayonId, RegleId, RequeteId, SectionEtudeId, UsageId, VolumeId } from '../../i18n/translations';
+import {
+  AnomalieId,
+  MethodeImageId,
+  NutrimentId,
+  OutilAssistantId,
+  RayonId,
+  RegleId,
+  RequeteId,
+  SectionEtudeId,
+  UsageId,
+  VolumeId,
+} from '../../i18n/translations';
 
 /**
  * Chiffres de l'étude de cas, repris à l'identique de `docs/data/rapport_nettoyage.md` (nettoyage du
@@ -7,7 +18,23 @@ import { AnomalieId, DecisionId, NutrimentId, RayonId, RegleId, RequeteId, Secti
  */
 
 /** Ordre des sections, donc du sommaire. */
-export const SECTIONS: SectionEtudeId[] = ['contexte', 'donnees', 'pipeline', 'manquants', 'resultats', 'stockage', 'limites', 'suite'];
+export const SECTIONS: SectionEtudeId[] = [
+  'contexte',
+  'images',
+  'assistant',
+  'ml',
+  'donnees',
+  'pipeline',
+  'manquants',
+  'resultats',
+  'stockage',
+  'limites',
+  'suite',
+];
+
+export const METHODES_IMAGES: MethodeImageId[] = ['cnn', 'extraction', 'finetuning'];
+
+export const OUTILS_ASSISTANT: OutilAssistantId[] = ['recherche', 'substitution', 'sources'];
 
 const PRODUITS_FRANCE = 1294426;
 const PRODUITS_FINAUX = 548913;
@@ -28,17 +55,6 @@ export const REGLES: { id: RegleId; nom: string; avant: number; apres: number; t
   { id: 'energie', nom: 'fix_energy', avant: 1294398, apres: 1294398, touchees: 5629 },
   { id: 'categories', nom: 'handle_empty_categories', avant: 1294398, apres: 639478, touchees: 730189 },
   { id: 'manquants', nom: 'missing_values_strategy', avant: 639478, apres: 548913, touchees: 624437 },
-];
-
-/** Décisions par colonne (`DEFAULT_STRATEGY`, src/strategy.py). */
-export const DECISIONS: { id: DecisionId; decision: string }[] = [
-  { id: 'nutriments', decision: 'flag' },
-  { id: 'labels', decision: 'constant:none' },
-  { id: 'origines', decision: 'constant:unknown' },
-  { id: 'additifs', decision: 'constant:none' },
-  { id: 'quantite', decision: 'drop_column' },
-  { id: 'nova', decision: 'mode' },
-  { id: 'scores', decision: 'keep' },
 ];
 
 /** Contrôles métier avant / après nettoyage (rapport, section 3). */
