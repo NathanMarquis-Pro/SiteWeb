@@ -68,6 +68,7 @@ export interface Translations {
     p1: string;
     p2: string;
     p3: string;
+    p4: string;
     alerte: string;
     stats: Record<StatId, { titre: string; desc: string }>;
     legendeAvant: string;

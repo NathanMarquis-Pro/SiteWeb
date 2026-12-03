@@ -9,7 +9,7 @@ export const NUTRISCOPE = {
   produitsDepart: 1294426,
   produitsArrivee: 548913,
   /** Nombre de jalons livrés (les premiers de la liste). */
-  jalonsFaits: 3,
+  jalonsFaits: 6,
   /** Statistiques, dans l'ordre d'affichage (textes dans les dictionnaires, par identifiant). */
   stats: [
     { id: 'doublons', valeur: 28 },

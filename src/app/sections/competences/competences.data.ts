@@ -12,13 +12,13 @@ export interface GroupeCompetences {
 export const GROUPES_COMPETENCES: GroupeCompetences[] = [
   {
     id: 'ia',
-    acquises: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'SQL', 'PostgreSQL', 'DuckDB', 'Parquet'],
-    enCours: ['TensorFlow / Keras', { fr: 'LLM et RAG', en: 'LLMs and RAG' }],
+    acquises: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'SQL', 'PostgreSQL', 'DuckDB', 'Parquet', 'TensorFlow / Keras'],
+    enCours: [{ fr: 'LLM et RAG', en: 'LLMs and RAG' }],
   },
   {
     id: 'qualite',
-    acquises: ['Playwright', 'Pytest', 'Git · GitLab · GitHub', 'Jira', 'Linux · Bash'],
-    enCours: ['FastAPI', 'Docker', 'CI/CD'],
+    acquises: ['Playwright', 'Pytest', 'Git · GitLab · GitHub', 'Jira', 'Linux · Bash', 'Docker'],
+    enCours: ['FastAPI', 'CI/CD'],
   },
   {
     id: 'web',
